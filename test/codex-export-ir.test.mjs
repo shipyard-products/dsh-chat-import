@@ -76,3 +76,24 @@ test('long imports retain the original goal and latest request despite verbose r
   assert.ok(Buffer.byteLength(active) <= 64 * 1024)
   assert.ok(archiveJsonl.length > active.length)
 })
+
+
+test('long imports retain the latest source compaction summary across providers', () => {
+  for (const sourceAgent of ['antigravity', 'claude', 'codex', 'dsh', 'cursor', 'gemini', 'opencode', 'kimi']) {
+    const turns = [
+      { prompt: 'Original goal', steps: [] },
+      { prompt: '', compaction: { summary: 'Important prior decisions and next steps' }, steps: [] },
+      ...Array.from({ length: 30 }, () => ({ prompt: 'later question', steps: [
+        { content: [{ type: 'text', text: 'reply '.repeat(1500) }] },
+      ] })),
+      { prompt: 'Latest request', steps: [] },
+    ]
+    const result = serializeCodexFromIR({ provider: sourceAgent, turns }, { sourceAgent, boundResumeContext: true })
+    const active = result.records.findLast(record => record.type === 'response_item').payload.content[0].text
+    assert.match(active, /Important prior decisions and next steps/)
+    assert.match(active, /Original goal/)
+    assert.match(active, /Latest request/)
+    assert.ok(result.archiveJsonl.includes('Important prior decisions and next steps'))
+    assert.ok(Buffer.byteLength(active) <= 64 * 1024)
+  }
+})

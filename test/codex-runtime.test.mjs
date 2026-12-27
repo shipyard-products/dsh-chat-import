@@ -114,3 +114,22 @@ test('Desktop project selection validates local IDs and rejects stale mappings b
   assert.equal(result.projectId, projectId)
   assert.equal(JSON.parse((await readFile(result.rolloutPath, 'utf8')).split('\n')[0]).payload.cwd, home)
 })
+
+test('oversized Claude import archives full transcript and bounds active Codex history', async t => {
+  const opts = await fixture(t)
+  const huge = 'historical detail '.repeat(12000)
+  await writeFile(opts.path, [
+    JSON.stringify({ type: 'user', uuid: 'u1', sessionId: 'demo', timestamp: '2026-01-01T00:00:00Z',
+      message: { role: 'user', content: 'Initial objective ' + huge } }),
+    JSON.stringify({ type: 'user', uuid: 'u2', sessionId: 'demo', timestamp: '2026-01-01T00:00:01Z',
+      message: { role: 'user', content: 'Latest request' } }),
+  ].join('\n') + '\n')
+  const result = await importSessionToCodex({ ...opts, registerIndex: false })
+  assert.ok(result.archivePath)
+  assert.match(await readFile(result.archivePath, 'utf8'), /historical detail/)
+  const active = await readFile(result.rolloutPath, 'utf8')
+  assert.match(active, /Initial objective/)
+  assert.match(active, /Latest request/)
+  assert.ok(Buffer.byteLength(active) < 150000)
+  assert.equal(result.warnings[0].code, 'boundedResumeContext')
+})
