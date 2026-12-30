@@ -50,6 +50,11 @@ dsh plugin add @ai-workspace-lab/dsh-chat-import
 
 ## 关于 XWorkmate
 
+
+Powered by [XWork Technologies 官网](https://xworktech.com/)
+
+上游项目: [Nwflower/dsh-chat-import](https://github.com/Nwflower/dsh-chat-import).
+
 [XWorkmate](https://xworktech.com/products/xworkmate/) 是 DeepSeek Harness 发行版。本插件面向 XWorkmate v1.2.7 和 DSH 0.4.0-rc.1。
 
 Desktop + Cloud-Web · MIT + MITNC-1.0 · No-Anthropic

@@ -50,6 +50,11 @@ See the [usage guide](./GUIDE.md)
 
 ## About XWorkmate
 
+
+Powered by [XWork Technologies 官网](https://xworktech.com/)
+
+Upstream project: [Nwflower/dsh-chat-import](https://github.com/Nwflower/dsh-chat-import).
+
 [XWorkmate](https://xworktech.com/products/xworkmate/) is a DeepSeek Harness distribution. This plugin targets XWorkmate v1.2.7 and DSH 0.4.0-rc.1.
 
 Desktop + Cloud-Web · MIT + MITNC-1.0 · No-Anthropic
