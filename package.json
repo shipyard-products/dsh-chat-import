@@ -51,7 +51,8 @@
     "LICENSE",
     "README.zh.md",
     "LICENSE-MITNC-1.0",
-    "GUIDE.md"
+    "GUIDE.md",
+    "GUIDE.zh-CN.md"
   ],
   "dsh": {
     "bundle": {

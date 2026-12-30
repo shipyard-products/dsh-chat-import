@@ -30,7 +30,7 @@ dsh plugin add @ai-workspace-lab/dsh-chat-import
       name: dsh-chat-import
 ```
 
-参见[使用说明](./README.zh-CN.md)
+参见[使用说明](./GUIDE.zh-CN.md)
 
 ## 兼容性矩阵
 
