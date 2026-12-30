@@ -236,3 +236,19 @@ test('attachPlannedWorkspace：无目标时原样回传 reason（未归组可解
   assert.equal(res.ok, false)
   assert.match(res.reason, /^create-failed: /)
 })
+
+test('DSH 0.4 resolves the default environment and never reuses stale paths', async () => {
+  const { resolveWorkspace } = await import('../lib/session-actions.mjs')
+  const ws = { id: 'demo', defaultEnvironmentId: 'env', path: '/stale' }
+  const wr = {
+    list: () => [ws],
+    environments: { mainDirectory: id => id === 'env' ? '/demo' : '' },
+    resolveByPath: async () => ws,
+    create: async () => { throw new Error('unexpected create') },
+  }
+  const ctx = { get: () => wr }
+  assert.equal(resolveWorkspace(ctx, 'demo').path, '/demo')
+  assert.equal((await planWorkspaceGroup(ctx, { cwd: '/demo' }, 'sample')).path, '/demo')
+  wr.environments.mainDirectory = () => { throw new Error('removed') }
+  assert.equal(resolveWorkspace(ctx, 'demo'), null)
+})

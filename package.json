@@ -48,7 +48,10 @@
     "assets/import.svg",
     "assets/dci-promo.png",
     "assets/agents",
-    "LICENSE"
+    "LICENSE",
+    "README.zh.md",
+    "LICENSE-MITNC-1.0",
+    "GUIDE.md"
   ],
   "dsh": {
     "bundle": {
@@ -103,7 +106,9 @@
     "import",
     "jsonl",
     "migration",
-    "transcript"
+    "transcript",
+    "xworkmate",
+    "dshmarket"
   ],
   "author": "Nwflower <1679659@qq.com>",
   "homepage": "https://github.com/shipyard-products/dsh-chat-import",
@@ -135,7 +140,11 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "eslint": "^10.8.1"
+    "eslint": "^10.8.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
+    "@deepseek-ai/cordis": "^4.3.0",
+    "@deepseek-ai/schemastery": "^3.21.0",
+    "@deepseek-ai/dsh-client-locale": "0.4.0-rc.1"
   },
   "dependencies": {
     "fzstd": "^0.1.1"
@@ -145,5 +154,10 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": {
+      "optional": true
+    }
   }
 }
