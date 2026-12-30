@@ -2,6 +2,20 @@
 
 All notable changes to `dsh-chat-import` are documented here, newest first.
 
+## [0.27.1] - 2026-12-30
+
+[中文](#cn-0.27.1) | [English](#en-0.27.1)
+
+<h3 id="cn-0.27.1">问题修复</h3>
+
+- 在 DSH 0.4 中通过默认环境解析工作区主目录，避免导入、拖放和清理使用过期路径。
+
+<h3 id="en-0.27.1">Bug Fixes</h3>
+
+- Resolve the default environment directory for DSH 0.4 workspace imports, drag and drop, and cleanup.
+
+**Full Changelog**: [v0.27.0...v0.27.1](https://github.com/shipyard-products/dsh-chat-import/compare/v0.27.0...v0.27.1)
+
 ## [0.27.0] - 2026-12-19
 
 [中文](#cn-0.27.0) | [English](#en-0.27.0)
