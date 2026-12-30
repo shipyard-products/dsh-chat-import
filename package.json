@@ -59,13 +59,19 @@
         "@deepseek-ai/dsh-client-locale"
       ],
       "platform": "web"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.2 <0.5.0-0",
+      "dshReleases": {
+        "0.4.0-rc.1": "compatible"
+      }
     }
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh": ">=0.1.5-rc.1",
-    "@deepseek-ai/dsh-client-locale": ">=0.1.0-rc.6",
-    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.6 <0.3.0",
+    "@deepseek-ai/dsh": ">=0.2.0-rc.2 <0.5.0-0",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.0-rc.2 <0.5.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.6 <0.5.0-0",
     "@deepseek-ai/schemastery": ">=3.0.0",
     "react": ">=18.0.0"
   },
@@ -109,7 +115,8 @@
     "url": "https://github.com/shipyard-products/dsh-chat-import/issues"
   },
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.13",
+    "dsh": ">=0.2.0-rc.2 <0.5.0-0"
   },
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
